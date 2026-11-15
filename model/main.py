@@ -27,8 +27,8 @@ def main():
     """
     keyswitch_part = import_step("assets/keyswitch.stp")
     keyswitch_part.label = "keyswitch"
-    things = [
-        [
+    things = Compound([
+        *[
             Pos(
                 white_key_width / 2 + i * (white_key_width + key_gap),
                 0,
@@ -37,7 +37,7 @@ def main():
             * make_white_key(i)
             for i in range(7)
         ],
-        [
+        *[
             Pos(
                 i * (white_key_width + key_gap) + offset - key_gap / 2,
                 0,
@@ -47,18 +47,22 @@ def main():
             for (i, offset) in enumerate(black_key_offsets)
             if offset is not None
         ],
-        [
-            Pos(
-                i * (white_key_width + key_gap) + white_key_width / 2,
-                -white_key_length + keyswitch_distance_from_front_wall + key_thickness,
-                -3,
-            )
-            * copy(keyswitch_part)
-            for i in range(7)
-        ],
+        
         Pos(0, 0, -base_plate_thickness) * make_base(),
-    ]
+    ])
+    """
+    [
+                Pos(
+                    i * (white_key_width + key_gap) + white_key_width / 2,
+                    -white_key_length + keyswitch_distance_from_front_wall + key_thickness,
+                    -3,
+                )
+                * copy(keyswitch_part)
+                for i in range(7)
+            ],
+    """
     ocp.show(things)
+    export_step(things, "output/base.step")
 
 
 def make_base() -> Part:
@@ -90,8 +94,39 @@ def make_base() -> Part:
         (plate_area - offset(plate_area, -base_leg_thickness).face()).face(),
         -base_leg_height,
     )
-    # side walls
+    # bearing receptacle
+    receptacle_body_profile = Rectangle(
+        base_bearing_receptacle_length,
+        white_key_height,
+        align=(Align.MIN, Align.MIN),
+    )
 
+    bearing_pos = Pos(key_bearing_lever_len + key_bearing_rad, white_key_height )
+    receptacle_body_profile -= bearing_pos * Circle(
+        key_bearing_rad, align=(Align.CENTER, Align.CENTER)
+    )
+
+    receptacle_body_profile -= bearing_pos * make_face(
+        Polyline([(0, 0), (-100, 0), (-100, -100)], close=True)
+    )
+    receptacle_body = extrude(Plane.YZ * receptacle_body_profile.face(), base_width)
+    
+    key_back_widths = gen_key_back_widths()
+    current_offset = 0
+    for key_back_width in key_back_widths:
+        receptacle_body -= Pos(
+            current_offset + key_back_width / 2,
+            key_bearing_lever_len + key_bearing_rad,
+            white_key_height - key_thickness/2,
+        ) * Box(
+            key_bearing_stake_thickness + tight_tol * 2,
+            key_bearing_stake_size + tight_tol * 2,
+            key_bearing_rad + key_bearing_stake_length + tight_tol * 3,
+            align=(Align.CENTER, Align.CENTER, Align.MAX),
+        )
+        current_offset += key_back_width + key_gap
+        
+    plate_part += receptacle_body
     return plate_part
 
 

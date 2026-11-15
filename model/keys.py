@@ -44,9 +44,24 @@ def make_white_key(key: int):
         front_wall_profile, white_key_height - key_thickness, dir=Vector(0, 0, -1)
     )
     key_accessories = make_key_accessories("white", key_back_width, key_back_offset)
-    return Compound([key_part, key_accessories])
+    key_part += key_accessories
+    return key_part
 
-
+def gen_key_back_widths() -> list[float]:
+    back_widths = []
+    for i in range(7):
+        white_key_back_width = white_key_width
+        left_offset = black_key_offsets[i]
+        right_offset = black_key_offsets[i + 1]
+        
+        if left_offset is not None:
+            back_widths.append(black_key_width)
+            white_key_back_width -= black_key_width / 2 + left_offset + key_gap/2
+        if right_offset is not None:
+            white_key_back_width -= black_key_width / 2 - right_offset + key_gap/2
+        back_widths.append(white_key_back_width)
+    return back_widths
+print(gen_key_back_widths())
 def make_black_key():
     base_profile = Rectangle(
         black_key_width, black_key_length, align=(Align.CENTER, Align.MAX)
@@ -79,7 +94,8 @@ def make_black_key():
     key_part += extrude(top_profile, key_thickness)
 
     key_accessories = make_key_accessories("black", black_key_width)
-    return Compound([key_part, key_accessories])
+    key_part += key_accessories
+    return key_part
 
 
 def make_key_accessories(
@@ -119,31 +135,6 @@ def make_key_accessories(
             )
         )
     )
-
-    # bearing
-    bearing_width = key_back_width - key_bearing_wall_thickness / 2 - key_bearing_tol
-    bearing_part = Pos(
-        key_back_width / 2 - key_width / 2 + key_back_offset,
-        key_bearing_rad + key_bearing_lever_len,
-        key_thickness / 2,
-    ) * make_bearing(
-        width=bearing_width,
-        rad=key_bearing_rad,
-        lever_thickness=key_thickness,
-        start_ang=-45,
-        end_ang=45,
-        wall_thickness=key_bearing_wall_thickness,
-        tol=key_bearing_tol,
-    ).rotate(
-        Axis.X, 180
-    )
-    # bearing lever
-    bearing_part += Pos(
-        -(key_width - key_back_width) / 2 + key_back_offset, 0, 0
-    ) * Box(
-        bearing_width - 2 * key_bearing_wall_thickness - 2 * key_bearing_tol,
-        key_bearing_lever_len,
-        key_thickness,
-        align=(Align.CENTER, Align.MIN, Align.MIN),
-    )
-    return Compound([hammer_part, bearing_part], label="Key Accessories")
+    
+    
+    return Compound([hammer_part])
