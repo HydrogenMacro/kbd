@@ -1,0 +1,64 @@
+{
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:kbd}/model2",
+      "name": "Debug model2 (model2)",
+      "target": "model2",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug model2 (model2)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:kbd}/model2",
+      "name": "Release model2 (model2)",
+      "target": "model2",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release model2 (model2)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:kbd}/model2",
+      "name": "Debug KbdModel (model2)",
+      "target": "KbdModel",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug KbdModel (model2)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:kbd}/model2",
+      "name": "Release KbdModel (model2)",
+      "target": "KbdModel",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release KbdModel (model2)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:kbd}/kbd_model",
+      "name": "Debug KbdModel (kbd_model)",
+      "target": "KbdModel",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug KbdModel (kbd_model)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:kbd}/kbd_model",
+      "name": "Release KbdModel (kbd_model)",
+      "target": "KbdModel",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release KbdModel (kbd_model)"
+    }
+  ]
+}

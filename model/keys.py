@@ -61,7 +61,7 @@ def gen_key_back_widths() -> list[float]:
             white_key_back_width -= black_key_width / 2 - right_offset + key_gap/2
         back_widths.append(white_key_back_width)
     return back_widths
-print(gen_key_back_widths())
+
 def make_black_key():
     base_profile = Rectangle(
         black_key_width, black_key_length, align=(Align.CENTER, Align.MAX)
