@@ -20,41 +20,24 @@ keyswitch_height = 11.6
 keyswitch_trigger_height = 3.6
 keyswitch_trigger_cross_size = 4.1
 keyswitch_trigger_cross_thickness = 1.2
-
 keyswitch_distance_from_front_wall = 12
-keycap_socket_wall_radius = 2.4
+keyswitch_socket_height = white_key_height - keyswitch_height - tight_tol
+keyswitch_socket_wall_radius = 2.4
 
-keycap_width = white_key_width - 4
-keycap_length = keycap_width
-keycap_thickness = 2
 
-key_hammer_rad = 8
-key_hammer_offset = -2
-key_hammer_height = (
-    white_key_height - key_thickness - keyswitch_height - keyswitch_trigger_height
-)
-key_hammer_width = 7
-
-key_bearing_lever_len = 2
-key_bearing_tol = 0.15
-key_bearing_wall_thickness = 2
-
-key_bearing_rad = 10
-key_bearing_wall_thickness = 2
-key_bearing_tol = 0.15
-
-key_bearing_stake_size = 4
-key_bearing_stake_length = 10
-key_bearing_stake_thickness = 8
+key_back_connector_inset_width = 4
+key_back_connector_inset_thickness = 4
+key_back_connector_head_thickness = 4
+key_back_connector_head_height = 6
 
 base_width = white_key_width * 7 + key_gap * 6
-base_lip_len = 6
-base_lip_height = 2
-base_bearing_receptacle_length = (
-    key_bearing_rad * 2 + key_bearing_lever_len + thin_wall_thickness
-)
+base_plate_back_thickness = 25
+base_plate_back_height = white_key_height + 10
+
 base_plate_key_swing_leeway = 5
-base_plate_length = base_bearing_receptacle_length + 150 - base_plate_key_swing_leeway
+base_plate_length = (
+    -base_plate_key_swing_leeway + white_key_length + base_plate_back_thickness
+)
 base_plate_thickness = 1.6
 base_leg_height = 10
 base_leg_thickness = 3.5

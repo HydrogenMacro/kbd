@@ -1,0 +1,9 @@
+
+use picoserve::response::{Directory, File};
+pub const FRONTEND_FILES: Directory = Directory {
+            files: &[("favicon.ico", File::with_content_type("image/vnd.microsoft.icon", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/favicon.ico"))), ("index.html", File::with_content_type("text/html", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/index.html")))],
+            sub_directories: &[("assets", Directory {
+            files: &[("virtual_solid-ssr-entry-client-GH7VXW2W.js", File::with_content_type("text/javascript", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/virtual_solid-ssr-entry-client-GH7VXW2W.js"))), ("_.404_-zDuZahbB.js", File::with_content_type("text/javascript", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/_.404_-zDuZahbB.js"))), ("_id_-BaEKiBBt.js", File::with_content_type("text/javascript", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/_id_-BaEKiBBt.js"))), ("index-B1gFgybB.js", File::with_content_type("text/javascript", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/index-B1gFgybB.js"))), ("index-BzZfYgqr.js", File::with_content_type("text/javascript", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/index-BzZfYgqr.js"))), ("users-CUVTS4pC.js", File::with_content_type("text/javascript", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/users-CUVTS4pC.js"))), ("logo-DFQynZWy.svg", File::with_content_type("image/svg+xml", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/logo-DFQynZWy.svg"))), ("virtual_solid-ssr-entry-client-BVy1JtkO.css", File::with_content_type("text/css", include_bytes!("/home/hydro/Projects/kbd/frontend/dist/client/assets/virtual_solid-ssr-entry-client-BVy1JtkO.css")))],
+            sub_directories: &[]
+        }),]
+        };

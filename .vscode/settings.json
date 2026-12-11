@@ -1,0 +1,17 @@
+{
+  "rust-analyzer.check.allTargets": false,
+  "rust-analyzer.cargo.target": "xtensa-esp32-none-elf",
+  "rust-analyzer.server.extraEnv": {
+    "RUSTUP_TOOLCHAIN": "esp"
+  },
+  "python.analysis.typeCheckingMode": "off",
+  "python-envs.pythonProjects": [
+    {
+      "path": "model",
+      "envManager": "ms-python.python:venv",
+      "packageManager": "ms-python.python:pip"
+    }
+  ],
+  "python.analysis.usePerProjectEnvironments": true,
+  "python.analysis.addExtraPathsForPythonProjects": true
+}

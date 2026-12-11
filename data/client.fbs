@@ -1,0 +1,34 @@
+namespace Message.Client;
+
+enum NoteName: uint8 {
+    A,
+    ASharp,
+    B,
+    C,
+    CSharp,
+    D,
+    DSharp,
+    E,
+    F,
+    FSharp,
+    G,
+    GSharp
+}
+struct Note {
+    name: NoteName;
+    octave: uint8;
+}
+table NotePlayedMessage {
+    note: Note;
+}
+table NoteStoppedPlayingMessage {
+    note: Note;
+}
+union MessageType {
+    NotePlayedMessage,
+    NoteStoppedPlayingMessage
+}
+table ClientMessage {
+    msg_type: MessageType;
+
+}

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Keyboared model"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = [
-    "build123d>=0.13.0",
-    "ocp-vscode>=4.2.0",
-]
+dependencies = ["build123d>=0.13.0", "ocp-vscode>=4.3.0"]
+
+[tool.basedpyright]
+typeCheckingMode = "standard"

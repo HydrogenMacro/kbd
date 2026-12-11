@@ -2,7 +2,6 @@ from typing import Literal
 
 from build123d import *
 from data import *
-from bearing import make_bearing
 
 
 def make_white_key(key: int):
@@ -47,20 +46,22 @@ def make_white_key(key: int):
     key_part += key_accessories
     return key_part
 
-def gen_key_back_widths() -> list[float]:
+
+def gen_white_key_back_widths() -> list[float]:
     back_widths = []
     for i in range(7):
         white_key_back_width = white_key_width
         left_offset = black_key_offsets[i]
         right_offset = black_key_offsets[i + 1]
-        
+
         if left_offset is not None:
             back_widths.append(black_key_width)
-            white_key_back_width -= black_key_width / 2 + left_offset + key_gap/2
+            white_key_back_width -= black_key_width / 2 + left_offset + key_gap / 2
         if right_offset is not None:
-            white_key_back_width -= black_key_width / 2 - right_offset + key_gap/2
+            white_key_back_width -= black_key_width / 2 - right_offset + key_gap / 2
         back_widths.append(white_key_back_width)
     return back_widths
+
 
 def make_black_key():
     base_profile = Rectangle(
@@ -110,31 +111,35 @@ def make_key_accessories(
     else:
         key_length = black_key_length
         key_width = black_key_width
-    hammer_pos = Pos(
+    keyswitch_socket_pos = Pos(
         Y=-key_length + key_thickness + keyswitch_distance_from_front_wall,
     )
 
-    hammer_part = Part()
-    if key_hammer_height > key_hammer_rad:
-        hammer_part += hammer_pos * Cylinder(
-            key_hammer_rad,
-            key_hammer_height - key_hammer_rad,
-            align=(Align.CENTER, Align.CENTER, Align.MAX),
-        )
-    hammer_part += (
-        hammer_pos
-        * Pos(0, key_hammer_offset, -key_hammer_height + key_hammer_rad)
-        * (
-            Sphere(key_hammer_rad)
-            & Pos(Z=-key_hammer_rad)
-            * Box(
-                key_hammer_width,
-                key_hammer_rad * 2,
-                key_hammer_height,
-                align=(Align.CENTER, Align.CENTER, Align.MIN),
-            )
-        )
+    keyswitch_socket_part = extrude(
+        keyswitch_socket_pos * make_keyswitch_socket(), -keyswitch_socket_height
     )
-    
-    
-    return Compound([hammer_part])
+
+    return Compound([keyswitch_socket_part])
+
+
+def make_keyswitch_socket() -> Part:
+    cross_profile = Polyline(
+        [
+            (0, keyswitch_trigger_cross_size / 2),
+            (keyswitch_trigger_cross_thickness / 2, keyswitch_trigger_cross_size / 2),
+            (
+                keyswitch_trigger_cross_thickness / 2,
+                keyswitch_trigger_cross_thickness / 2,
+            ),
+            (keyswitch_trigger_cross_size / 2, keyswitch_trigger_cross_thickness / 2),
+            (keyswitch_trigger_cross_size / 2, 0),
+        ]
+    )
+    cross_profile += mirror(cross_profile, Plane.XZ)
+    cross_profile += mirror(cross_profile, Plane.YZ)
+    cross_profile = make_face(cross_profile.wires())
+    socket_profile = Circle(keyswitch_socket_wall_radius)
+    socket_profile -= cross_profile
+
+    socket_part = extrude(socket_profile.face(), -keyswitch_trigger_height)
+    return socket_part
